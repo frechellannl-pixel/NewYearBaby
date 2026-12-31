@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby 💙</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, serif;
+  color: #31577e;
+  background: linear-gradient(135deg,#d8eaff,#fff,#c4ddf7);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  display: none;
+  min-height: 100vh;
+  padding: 45px 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: appear 1s ease;
+}
+
+section.active {
+  display: flex;
+}
+
+h1 {
+  font-size: clamp(35px,8vw,65px);
+  margin: 18px 0;
+  color: #315b89;
+}
+
+h2 {
+  margin: 15px;
+}
+
+p {
+  line-height: 1.9;
+  max-width: 600px;
+  font-size: 17px;
+}
+
+button {
+  padding: 14px 30px;
+  background: #477eaf;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 20px;
+  box-shadow: 0 5px 20px #9dbddd;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #31577e;
+}
+
+.small {
+  font-size: 13px;
+  opacity: .8;
+}
+
+.music {
+  position: fixed;
+  z-index: 20;
+  bottom: 15px;
+  right: 12px;
+  margin: 0;
+  padding: 10px 18px;
+}
+
+.glow {
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(20px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+@keyframes glow {
+  to {text-shadow:0 0 25px #fff,0 0 35px #6ca9e8}
+}
+
+@keyframes float {
+  50% {transform:translateY(-15px)}
+}
+
+@keyframes petalfall {
+  to {transform:translateY(110vh) rotate(360deg)}
+}
+
+@keyframes fireworks {
+  0% {transform:scale(.1);opacity:1}
+  100% {transform:scale(2.5);opacity:0}
+}
+
+@keyframes open {
+  to {transform:rotateX(180deg)}
+}
+
+/* Decorations */
+
+.petal {
+  position:fixed;
+  top:-30px;
+  z-index:5;
+  pointer-events:none;
+  animation:petalfall linear forwards;
+}
+
+.stars {
+  font-size:25px;
+  letter-spacing:12px;
+  animation:glow 2s infinite alternate;
+}
+
+.flower {
+  font-size:100px;
+  animation:float 3s infinite;
+}
+
+/* Envelope */
+
+.envelope {
+  width:240px;
+  height:155px;
+  background:#fff;
+  border:2px solid #8eb7df;
+  position:relative;
+  cursor:pointer;
+  margin:35px;
+  box-shadow:0 10px 30px #8eb7df;
+}
+
+.envelope::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  border-left:118px solid transparent;
+  border-right:118px solid transparent;
+  border-top:85px solid #a9cbed;
+  transform-origin:top;
+  transition: .8s;
+  z-index:3;
+}
+
+.envelope.open::before {
+  transform:rotateX(180deg);
+}
+
+.seal {
+  position:absolute;
+  top:60px;
+  left:98px;
+  font-size:35px;
+  z-index:4;
+}
+
+.letter {
+  display:none;
+  max-width:600px;
+  padding:30px;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 10px 35px #a9cbed;
+  animation:appear 1s;
+}
+
+.letter.show {
+  display:block;
+}
+
+#typed {
+  white-space:pre-wrap;
+  text-align:left;
+}
+
+/* Bouquet */
+
+.bouquet {
+  font-size:100px;
+  margin:25px;
+  animation:float 3s infinite;
+}
+
+.flower-note {
+  background:#ffffffcc;
+  border-radius:20px;
+  padding:25px;
+  max-width:500px;
+}
+
+/* Gallery */
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  width:100%;
+  max-width:600px;
+  margin:25px auto;
+}
+
+.photo {
+  background:white;
+  padding:10px 10px 25px;
+  box-shadow:0 5px 20px #9dbddd;
+  transform:rotate(-2deg);
+  transition:.3s;
+}
+
+.photo:nth-child(even) {
+  transform:rotate(3deg);
+}
+
+.photo:hover {
+  transform:rotate(0) scale(1.05);
+}
+
+.photo img {
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+}
+
+.photo p {
+  font-size:13px;
+  margin-top:10px;
+}
+
+/* Fireworks */
+
+.firework {
+  position:fixed;
+  font-size:30px;
+  animation:fireworks 1.5s ease-out infinite;
+  pointer-events:none;
+}
+
+@media(max-width:450px) {
+  .gallery {gap:10px}
+  .photo {padding:6px 6px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" onclick="toggleMusic()" id="musicButton">
+♫ Play Music
+</button>
+
+<!-- PAGE 1: WELCOME -->
+
+<section id="page1" class="active">
+
+<div class="stars">✧ ✦ ✧ ✦ ✧</div>
+
+<div class="flower">💐</div>
+
+<h1 class="glow">Happy New Year!</h1>
+
+<h2>My forever love 💙</h2>
+
+<p>
+A new year, a new chapter, and another
+chance to make beautiful memories for us.
+</p>
+
+<br>
+
+<p>
+I prepared a little something for you.
+Take your time and enjoy every little surprise. 
+
+before that play the music and feel the love i have for you. 💙
+</p>
+
+<button onclick="startSurprise()">
+For You, My forever Love ♡
+</button>
+
+<p class="small">
+-UR BABY CHAECHAE.
+</p>
+
+</section>
+
+<!-- PAGE 2: ENVELOPE -->
+
+<section id="page2">
+
+<div class="stars">✧ 🤍 ✧</div>
+
+<h1>For You, My forever Love</h1>
+
+<p>
+There is something I have been wanting
+to tell you...
+</p>
+
+<h2>Open this letter 💌</h2>
+
+<div class="envelope" id="envelope" onclick="openEnvelope()">
+<div class="seal">💙</div>
+</div>
+
+<p class="small">Tap the envelope to open it.</p>
+
+<div class="letter" id="letter">
+
+<h2>To My Favorite Person ♡</h2>
+
+<p id="typed"></p>
+
+<button onclick="nextPage(3)">
+CONTINUE ♡
+</button>
+
+</div>
+
+</section>
+
+<!-- PAGE 3: LILIES -->
+
+<section id="page3">
+
+<div class="stars">✧ 🤍 ✧</div>
+
+<h1>A cute lilies for You</h1>
+
+<div class="bouquet">
+🤍🌸🤍
+</div>
+
+<h2>White Lilies for My Baby</h2>
+
+<div class="flower-note">
+
+<p>
+If I could send you a thousand flowers,
+I wanted to see you in personal holding a bouquet of lilies in your hands.
+I would choose the most beautiful ones
+just for you.
+<br><br>
+
+Those lilies represent all the beautiful
+wishes I have for you this year.
+<br><br>
+
+May your heart always be happy,
+your dreams come true,
+and your days bloom beautifully.
+<br><br>
+
+You deserve all the beautiful things
+in this world.
+</p>
+
+</div>
+
+<button onclick="nextPage(4)">
+OUR MEMORIES together📸
+</button>
+
+</section>
+
+<!-- PAGE 4: OUR MEMORY -->
+
+<section id="page4">
+
+  <h1>Our Little Memory ♡</h1>
+
+  <p>
+    Just two pictures, JUST the 2 of us but a thousand beautiful memories.
+    Every moment with you is special to me. 💙
+  </p>
+
+  <div class="gallery">
+
+  <div class="photo">
+      <img src="photo1.jpg" alt="Our first memory">
+      <p> our favorite memory 🤍</p>
+    </div>
+
+    <div class="photo">
+      <img src="photo2.jpg" alt="Our second memory">
+      <p> my forever love 💙</p>
+    </div>
+
+  </div>
+
+  <button onclick="nextPage(5)">
+    ONE LAST SURPRISE ♡
+  </button>
+
+</section>
+
+<!-- PAGE 5: FIREWORKS -->
+
+<section id="page5">
+
+<div class="stars">✧ ✦ ✧</div>
+
+<h1 class="glow">Happy New Year, Baby!</h1>
+
+<div class="flower">💙</div>
+
+<h2> Another Year of Us.</h2>
+
+<p>
+Thank you for being part of my life.
+Thank you for all the laughter,
+the love, the patience,
+and the beautiful memories.
+<br><br>
+
+I don't know exactly what this new year
+has waiting for us, but I hope we get
+to experience it together.
+<br><br>
+
+More dates, more laughter,
+more random conversations,
+more adventures, and more love.
+<br><br>
+
+I hope that no matter how difficult
+some days become, we never forget
+why we chose each other.
+<br><br>
+
+You will always be someone
+I am thankful for.
+</p>
+
+<h2> I LOVE YOU, MY BABY! 💙</h2>
+
+<p>Forever and always, yours.</p>
+
+<button onclick="nextPage(1)">
+READ AGAIN ♡
+</button>
+
+</section>
+
+<script>
+
+// LOVE LETTER
+
+const message = `Happy New Year, my forever love!
+
+First of all, I want to thank you for being
+one of the most beautiful parts of my life.
+
+I am so grateful that I get to share
+another year with you.
+
+Thank you for making me smile,
+for understanding me, and for staying
+even when things aren't always easy.
+
+I hope this year gives you everything
+your heart has been wishing for.
+
+I hope you achieve your dreams,
+overcome every challenge,
+and find happiness even in the smallest things.
+
+Please remember that you are loved,
+appreciated, and important to me.
+
+I cannot promise that every day will be perfect,
+but I promise that I want to keep making
+beautiful memories with you.
+
+I love you so much, baby.
+
+Forever yours. 💙`;
+
+function nextPage(num) {
+
+  document.querySelectorAll("section").forEach(s=>{
+    s.classList.remove("active");
+  });
+
+  document.getElementById("page"+num).classList.add("active");
+
+  window.scrollTo(0,0);
+
+  if(num===5) fireworks();
+}
+
+function startSurprise() {
+
+  music.play().then(()=>{
+    document.getElementById("musicButton").innerText="♫ Music On";
+  }).catch(()=>{});
+
+  nextPage(2);
+}
+
+function toggleMusic() {
+
+  if(music.paused) {
+    music.play();
+    document.getElementById("musicButton").innerText="♫ Music On";
+  } else {
+    music.pause();
+    document.getElementById("musicButton").innerText="♫ Play Music";
+  }
+}
+
+// ENVELOPE
+
+let letterOpened = false;
+
+function openEnvelope() {
+
+  if(letterOpened) return;
+  letterOpened = true;
+
+  document.getElementById("envelope").classList.add("open");
+
+  setTimeout(()=>{
+    document.getElementById("letter").classList.add("show");
+    typeLetter();
+  },900);
+}
+
+// TYPING ANIMATION
+
+function typeLetter() {
+
+  let i=0;
+  const target=document.getElementById("typed");
+
+  function type() {
+
+    if(i < message.length) {
+
+      target.textContent += message.charAt(i);
+      i++;
+
+      setTimeout(type,25);
+    }
+  }
+
+  type();
+}
+
+// FLOATING PETALS
+
+const symbols=["🤍","💙","✨","❄️","♡"];
+
+function createPetal() {
+
+  const petal=document.createElement("div");
+
+  petal.className="petal";
+  petal.textContent=symbols[
+    Math.floor(Math.random()*symbols.length)
+  ];
+
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.animationDuration=(5+Math.random()*5)+"s";
+  petal.style.fontSize=(12+Math.random()*18)+"px";
+
+  document.body.appendChild(petal);
+
+  setTimeout(()=>petal.remove(),10000);
+}
+
+setInterval(createPetal,500);
+
+// FIREWORKS
+
+function fireworks() {
+
+  for(let i=0;i<30;i++) {
+
+    setTimeout(()=>{
+
+      const fire=document.createElement("div");
+
+      fire.className="firework";
+      fire.textContent="✨";
+
+      fire.style.left=Math.random()*100+"vw";
+      fire.style.top=Math.random()*80+"vh";
+
+      document.body.appendChild(fire);
+
+      setTimeout(()=>fire.remove(),1600);
+
+    },i*120);
+  }
+}
+
+</script>
+
+</body>
+</html>
